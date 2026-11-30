@@ -151,9 +151,8 @@ void montar_listaDependencias(Digrafo *g) {
     if (g == NULL) return;
 
     for (int i = 0; i < g->tamanho; i++) {
-
         for (int j = 0; j < g->digrafo[i].qtd_dependencias; j++) {
-            inserir_arco(g, g->digrafo[i].vertice, g->digrafo[i].dependencias[j]);
+            inserir_arco(g, i, g->digrafo[i].dependencias[j] - 1);
         }
     }
 }
