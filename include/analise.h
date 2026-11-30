@@ -4,8 +4,8 @@
 #include <time.h>
 #include "DigrafoLista.h"
 
-clock_t iniciar_cronometro();
-double finalizar_cronometro(clock_t inicio);
+struct timespec iniciar_cronometro();
+double finalizar_cronometro(struct timespec inicio);
 size_t calcular_memoria_digrafo(Digrafo *g);
 
 #endif

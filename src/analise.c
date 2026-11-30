@@ -3,13 +3,20 @@
 #include <string.h>
 #include "../include/analise.h"
 
-clock_t iniciar_cronometro() {
-    return clock();
+struct timespec iniciar_cronometro() {
+    struct timespec inicio;
+    clock_gettime(CLOCK_MONOTONIC, &inicio);
+    return inicio;
 }
 
-double finalizar_cronometro(clock_t inicio) {
-    clock_t fim = clock();
-    return ((double)(fim - inicio) * 1000.0) / CLOCKS_PER_SEC;
+double finalizar_cronometro(struct timespec inicio) {
+    struct timespec fim;
+    clock_gettime(CLOCK_MONOTONIC, &fim);
+
+    double segundos = fim.tv_sec - inicio.tv_sec;
+    double nanossegundos = fim.tv_nsec - inicio.tv_nsec;
+
+    return (segundos * 1000.0) + (nanossegundos / 1000000.0);
 }
 
 size_t calcular_memoria_digrafo(Digrafo *g) {
